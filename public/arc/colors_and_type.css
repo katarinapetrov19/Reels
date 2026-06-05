@@ -1,0 +1,372 @@
+/* ============================================================
+   Arc Design System — colors, type, spacing, radii, motion
+   Generated from Arc token JSON (core + semantic.light + semantic.dark)
+   ============================================================ */
+
+/* --- Fonts via Google Fonts (swap-in for DM Mono, closest match) --- */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap');
+
+:root {
+  /* ---------- CORE INK SCALE ---------- */
+  --ink-950: #0F0F11;
+  --ink-900: #1A1A1F;
+  --ink-800: #26262E;
+  --ink-700: #38383F;
+  --ink-600: #54545E;
+  --ink-500: #72727A;
+  --ink-400: #9898A0;
+  --ink-300: #BDBDC4;
+  --ink-200: #D8D8DE;
+  --ink-100: #EBEBEF;
+  --ink-50:  #F5F5F7;
+  --ink-0:   #FFFFFF;
+
+  /* ---------- ACCENT: Indigo (Arc primary) ---------- */
+  --indigo-default: #5F5BEF;
+  --indigo-dim:     #3E3AB8;
+  --indigo-wash:    #EEEEFF;
+  --indigo-text:    #3E3AB8;
+
+  /* ---------- AI LAYER: Violet (reserved) ---------- */
+  --violet-default: #7C3AED;
+  --violet-dim:     #5B21B6;
+  --violet-wash:    #F3EEFF;
+  --violet-text:    #5B21B6;
+  --violet-border:  rgba(124, 58, 237, 0.25);
+
+  /* ---------- STATUS ---------- */
+  --success:        #16A34A;
+  --success-wash:   #F0FDF4;
+  --success-text:   #15803D;
+  --success-border: rgba(22, 163, 74, 0.25);
+
+  --warning:        #D97706;
+  --warning-wash:   #FFFBEB;
+  --warning-text:   #B45309;
+  --warning-border: rgba(217, 119, 6, 0.25);
+
+  --danger:         #DC2626;
+  --danger-wash:    #FEF2F2;
+  --danger-text:    #B91C1C;
+  --danger-border:  rgba(220, 38, 38, 0.25);
+
+  /* ---------- DATAVIZ ---------- */
+  --dv-seq-1: #EEEEFF;
+  --dv-seq-2: #C7C5F9;
+  --dv-seq-3: #9F9BF3;
+  --dv-seq-4: #7774EF;
+  --dv-seq-5: #5F5BEF;
+  --dv-seq-6: #3E3AB8;
+
+  --dv-cat-1: #5F5BEF; /* Indigo */
+  --dv-cat-2: #0EA5E9; /* Sky */
+  --dv-cat-3: #F59E0B; /* Amber */
+  --dv-cat-4: #10B981; /* Emerald */
+  --dv-cat-5: #F97316; /* Orange */
+  --dv-cat-6: #8B5CF6; /* Purple */
+
+  /* ---------- SEMANTIC: LIGHT MODE (default) ---------- */
+  --bg-canvas:    var(--ink-50);
+  --bg-surface:   var(--ink-0);
+  --bg-surface-2: var(--ink-100);
+  --bg-sidebar:   var(--ink-950);
+  --bg-overlay:   rgba(15, 15, 17, 0.6);
+
+  --fg-primary:   var(--ink-900);
+  --fg-secondary: var(--ink-500);
+  --fg-tertiary:  var(--ink-400);
+  --fg-disabled:  var(--ink-300);
+  --fg-inverse:   var(--ink-0);
+  --fg-sidebar:   var(--ink-300);
+
+  --border-default:  var(--ink-100);
+  --border-strong:   var(--ink-200);
+  --border-stronger: var(--ink-300);
+  --border-sidebar:  rgba(255, 255, 255, 0.06);
+
+  --accent:      var(--indigo-default);
+  --accent-dim:  var(--indigo-dim);
+  --accent-wash: var(--indigo-wash);
+  --accent-text: var(--indigo-text);
+
+  --ai:        var(--violet-default);
+  --ai-wash:   var(--violet-wash);
+  --ai-text:   var(--violet-text);
+  --ai-border: var(--violet-border);
+
+  /* Status — semantic pairs */
+  --status-active-bg:     var(--success-wash);
+  --status-active-text:   var(--success-text);
+  --status-active-border: var(--success-border);
+
+  --status-review-bg:     var(--warning-wash);
+  --status-review-text:   var(--warning-text);
+  --status-review-border: var(--warning-border);
+
+  --status-paused-bg:     var(--danger-wash);
+  --status-paused-text:   var(--danger-text);
+  --status-paused-border: var(--danger-border);
+
+  --status-draft-bg:     var(--ink-100);
+  --status-draft-text:   var(--ink-500);
+  --status-draft-border: var(--ink-200);
+
+  /* ---------- TYPOGRAPHY ---------- */
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+  --font-mono:    'DM Mono', 'Fira Mono', ui-monospace, monospace;
+
+  --fw-light:   300;
+  --fw-regular: 400;
+  --fw-medium:  500;
+
+  --fs-display: 32px;
+  --fs-h1:      22px;
+  --fs-h2:      17px;
+  --fs-h3:      14px;
+  --fs-body:    14px;
+  --fs-small:   12px;
+  --fs-label:   11px;
+  --fs-mono:    12px;
+
+  --lh-display: 1.1;
+  --lh-heading: 1.25;
+  --lh-body:    1.6;
+  --lh-tight:   1.4;
+
+  --ls-display: -0.01em;
+  --ls-h1:      -0.025em;
+  --ls-h2:      -0.01em;
+  --ls-label:   0.08em;
+  --ls-caps:    0.12em;
+  --ls-body:    0;
+
+  /* ---------- SPACING (4px base) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 80px;
+
+  /* ---------- RADIUS ---------- */
+  --radius-xs:   2px;
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-pill: 999px;
+
+  /* ---------- MOTION ---------- */
+  --dur-instant: 80ms;
+  --dur-fast:    120ms;
+  --dur-default: 150ms;
+  --dur-panel:   200ms;
+  --dur-slow:    300ms;
+
+  --ease-default: cubic-bezier(0.16, 1, 0.3, 1);   /* ease-out */
+  --ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-linear:  linear;
+
+  --skeleton-dur:  1600ms;
+  --skeleton-ease: ease-in-out;
+
+  /* ---------- SHADOWS (Arc uses borders, not shadows) ---------- */
+  --shadow-none:  none;
+  --shadow-focus: 0 0 0 3px rgba(95, 91, 239, 0.18);
+  --shadow-focus-danger: 0 0 0 3px rgba(220, 38, 38, 0.18);
+
+  /* ---------- BORDERS (all Arc borders are hairline) ---------- */
+  --border-width: 0.5px;
+
+  /* ---------- COMPONENT TOKENS ---------- */
+  --btn-h-sm: 28px; --btn-h-md: 34px; --btn-h-lg: 40px;
+  --btn-px-sm: 10px; --btn-px-md: 14px; --btn-px-lg: 18px;
+  --btn-fs-sm: 12px; --btn-fs-md: 13px; --btn-fs-lg: 14px;
+  --btn-gap: 6px;
+
+  --input-h: 36px;
+  --input-px: 12px;
+  --input-fs: 13px;
+
+  --badge-h: 20px;
+  --badge-px: 8px;
+  --badge-py: 3px;
+  --badge-dot: 5px;
+
+  --icon-sm: 14px;
+  --icon-md: 16px;
+  --icon-lg: 20px;
+  --icon-xl: 24px;
+  --icon-stroke: 2px;
+
+  /* Density: default is compact (dashboards, campaign lists) */
+  --row-h: 40px;
+  --cell-px: 12px;
+  --cell-py: 8px;
+  --card-padding: 12px;
+  --section-gap: 24px;
+}
+
+/* ========== DARK MODE ========== */
+:root[data-theme="dark"],
+.dark {
+  --bg-canvas:    #1E1E24;
+  --bg-surface:   var(--ink-900);
+  --bg-surface-2: var(--ink-800);
+  --bg-sidebar:   var(--ink-950);
+  --bg-overlay:   rgba(15, 15, 17, 0.8);
+
+  --fg-primary:   var(--ink-50);
+  --fg-secondary: var(--ink-400);
+  --fg-tertiary:  var(--ink-500);
+  --fg-disabled:  var(--ink-600);
+  --fg-inverse:   var(--ink-900);
+  --fg-sidebar:   var(--ink-300);
+
+  --border-default:  var(--ink-700);
+  --border-strong:   var(--ink-600);
+  --border-stronger: var(--ink-500);
+  --border-sidebar:  rgba(255, 255, 255, 0.06);
+
+  --accent-dim:  #7F7CF2;
+  --accent-wash: rgba(95, 91, 239, 0.15);
+  --accent-text: #A5A3F7;
+
+  --ai-wash:   rgba(124, 58, 237, 0.15);
+  --ai-text:   #A78BFA;
+  --ai-border: rgba(124, 58, 237, 0.3);
+
+  --status-active-bg:     rgba(22, 163, 74, 0.12);
+  --status-active-text:   #4ADE80;
+  --status-active-border: rgba(22, 163, 74, 0.3);
+
+  --status-review-bg:     rgba(217, 119, 6, 0.12);
+  --status-review-text:   #FBB024;
+  --status-review-border: rgba(217, 119, 6, 0.3);
+
+  --status-paused-bg:     rgba(220, 38, 38, 0.12);
+  --status-paused-text:   #F87171;
+  --status-paused-border: rgba(220, 38, 38, 0.3);
+
+  --status-draft-bg:     var(--ink-800);
+  --status-draft-text:   var(--ink-400);
+  --status-draft-border: var(--ink-700);
+}
+
+/* ============================================================
+   SEMANTIC TYPE CLASSES
+   Use these for quick composition; they mirror the H/body scale.
+   ============================================================ */
+
+html, body {
+  background: var(--bg-canvas);
+  color: var(--fg-primary);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.display, h1.display {
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  font-weight: 400;
+  color: var(--fg-primary);
+}
+
+h1, .h1 {
+  font-family: var(--font-body);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-h1);
+  font-weight: var(--fw-light);
+  color: var(--fg-primary);
+  margin: 0;
+}
+
+h2, .h2 {
+  font-family: var(--font-body);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-h2);
+  font-weight: var(--fw-medium);
+  color: var(--fg-primary);
+  margin: 0;
+}
+
+h3, .h3 {
+  font-family: var(--font-body);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-medium);
+  color: var(--fg-primary);
+  margin: 0;
+}
+
+p, .body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--fg-primary);
+  margin: 0;
+}
+
+.small {
+  font-size: var(--fs-small);
+  line-height: var(--lh-tight);
+  color: var(--fg-secondary);
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--fg-secondary);
+}
+
+.caps {
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+}
+
+code, .mono, kbd, samp {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0;
+}
+
+/* ============================================================
+   UTILS — backgrounds, borders, focus ring
+   ============================================================ */
+
+.surface  { background: var(--bg-surface); }
+.surface-2 { background: var(--bg-surface-2); }
+.hairline { border: var(--border-width) solid var(--border-default); }
+.hairline-strong { border: var(--border-width) solid var(--border-strong); }
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+  border-color: var(--accent) !important;
+}
+
+/* Reusable skeleton pulse */
+@keyframes arc-skeleton-pulse {
+  0%, 100% { opacity: 0.5; }
+  50%      { opacity: 1;   }
+}
+.skeleton {
+  background: var(--border-default);
+  border-radius: var(--radius-md);
+  animation: arc-skeleton-pulse var(--skeleton-dur) var(--skeleton-ease) infinite;
+}

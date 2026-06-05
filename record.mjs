@@ -15,7 +15,7 @@ import { fileURLToPath } from 'url';
 import { createServer } from 'http';
 
 const __dir = dirname(fileURLToPath(import.meta.url));
-const SRC   = resolve(__dir, '../src/trg.si-reel-source');
+const SRC   = resolve(__dir, 'reel-source');
 
 const args   = Object.fromEntries(process.argv.slice(2).filter(a=>a.includes('=')).map(a=>a.split('=')));
 const REEL   = parseInt(args.reel ?? '1');

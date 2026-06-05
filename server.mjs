@@ -19,7 +19,7 @@ import { fileURLToPath } from 'url';
 import { createServer as createHttpServer } from 'http';
 
 const __dir = dirname(fileURLToPath(import.meta.url));
-const SRC   = resolve(__dir, '../src/trg.si-reel-source');
+const SRC   = resolve(__dir, 'reel-source');
 
 const PORT  = 7773;
 const FPS   = 15;

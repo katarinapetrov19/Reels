@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reel ad — second-hand finds</title>
+  <link rel="stylesheet" href="arc/colors_and_type.css" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="reel-styles.css" />
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <style>
+    html, body { margin: 0; height: 100%; background: #E9E9EC; }
+    .hide-wordmark .wordmark { display: none; }
+    /* artboard scale wrapper */
+    .reel-scale { width: 405px; height: 720px; overflow: hidden; }
+    .reel-scale > .reel { transform: scale(0.375); transform-origin: top left; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script src="image-slot.js"></script>
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" src="Reels.jsx"></script>
+
+  <script type="text/babel">
+    const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+      "accent": "#16A34A",
+      "wordmark": true,
+      "animate": true
+    }/*EDITMODE-END*/;
+
+    function Scale({ children }) {
+      return <div className="reel-scale">{children}</div>;
+    }
+
+    function App() {
+      const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+      // Loop controller: re-trigger entrance animations on every reel.
+      React.useEffect(() => {
+        const reels = () => Array.from(document.querySelectorAll('[data-reel]'));
+        if (!t.animate) {
+          reels().forEach((r) => r.classList.remove('play'));
+          return;
+        }
+        reels().forEach((r) => r.classList.add('play'));
+        const id = setInterval(() => {
+          reels().forEach((r, i) => {
+            setTimeout(() => {
+              r.classList.add('out');
+              setTimeout(() => {
+                r.classList.remove('play');
+                r.classList.remove('out');
+                void r.offsetWidth;
+                r.classList.add('play');
+              }, 450);
+            }, i * 220);
+          });
+        }, window.REEL_LOOP);
+        return () => clearInterval(id);
+      }, [t.animate]);
+
+      return (
+        <div style={{ '--accent': t.accent }} className={t.wordmark ? '' : 'hide-wordmark'}>
+          <DesignCanvas>
+            <DCSection id="reels"
+              title="Reel ad — second-hand finds"
+              subtitle="Four full-bleed directions · 1080×1920 · drop your own photos">
+              <DCArtboard id="d1" label="1 · Editorial — calm Arc" width={405} height={720}>
+                <Scale><Reel1 /></Scale>
+              </DCArtboard>
+              <DCArtboard id="d2" label="2 · Price sticker — playful" width={405} height={720}>
+                <Scale><Reel2 /></Scale>
+              </DCArtboard>
+              <DCArtboard id="d3" label="3 · Discount hero — bold" width={405} height={720}>
+                <Scale><Reel3 /></Scale>
+              </DCArtboard>
+              <DCArtboard id="d4" label="4 · Gallery tag — curated" width={405} height={720}>
+                <Scale><Reel4 /></Scale>
+              </DCArtboard>
+            </DCSection>
+          </DesignCanvas>
+
+          <TweaksPanel>
+            <TweakSection label="Brand" />
+            <TweakColor label="Deal accent" value={t.accent}
+              options={['#5F5BEF', '#7C3AED', '#16A34A', '#D97706']}
+              onChange={(v) => setTweak('accent', v)} />
+            <TweakToggle label="Show wordmark" value={t.wordmark}
+              onChange={(v) => setTweak('wordmark', v)} />
+            <TweakSection label="Motion" />
+            <TweakToggle label="Animate (loop)" value={t.animate}
+              onChange={(v) => setTweak('animate', v)} />
+          </TweaksPanel>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

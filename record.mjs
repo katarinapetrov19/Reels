@@ -5,7 +5,7 @@
  * Output: reel_d{N}.mp4
  */
 
-import puppeteer from 'puppeteer';
+import puppeteer from 'puppeteer-core';
 import { transformSync } from '@babel/core';
 import transformJsx from '@babel/plugin-transform-react-jsx';
 import { execSync, spawn } from 'child_process';
@@ -16,6 +16,18 @@ import { createServer } from 'http';
 
 const __dir = dirname(fileURLToPath(import.meta.url));
 const SRC   = resolve(__dir, 'reel-source');
+
+function findChrome() {
+  const candidates = [
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Chromium.app/Contents/MacOS/Chromium',
+    '/usr/bin/google-chrome', '/usr/bin/chromium-browser', '/usr/bin/chromium',
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+  ];
+  for (const p of candidates) if (existsSync(p)) return p;
+  throw new Error('Chrome not found. Please install Google Chrome.');
+}
 
 const args   = Object.fromEntries(process.argv.slice(2).filter(a=>a.includes('=')).map(a=>a.split('=')));
 const REEL   = parseInt(args.reel ?? '1');
@@ -97,6 +109,7 @@ const VW = 405, VH = 720;
 
 const browser = await puppeteer.launch({
   headless: true,
+  executablePath: findChrome(),
   args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-gpu'],
   defaultViewport: { width: VW, height: VH, deviceScaleFactor: 1 },
 });

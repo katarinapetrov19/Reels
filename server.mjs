@@ -9,7 +9,7 @@
  * GET /health          → {"ok":true}
  */
 
-import puppeteer from 'puppeteer';
+import puppeteer from 'puppeteer-core';
 import { transformSync } from '@babel/core';
 import transformJsx from '@babel/plugin-transform-react-jsx';
 import { execSync, spawn } from 'child_process';
@@ -20,6 +20,22 @@ import { createServer as createHttpServer } from 'http';
 
 const __dir = dirname(fileURLToPath(import.meta.url));
 const SRC   = resolve(__dir, 'reel-source');
+
+// Find the system Chrome/Chromium — works on Mac, Linux, Windows
+import { existsSync as _existsSync } from 'fs';
+function findChrome() {
+  const candidates = [
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Chromium.app/Contents/MacOS/Chromium',
+    '/usr/bin/google-chrome',
+    '/usr/bin/chromium-browser',
+    '/usr/bin/chromium',
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+  ];
+  for (const p of candidates) if (_existsSync(p)) return p;
+  throw new Error('Chrome not found. Please install Google Chrome.');
+}
 
 const PORT  = 7773;
 const FPS   = 15;
@@ -123,6 +139,7 @@ async function recordReel(reelN, listing, onProgress) {
 
   const browser = await puppeteer.launch({
     headless: true,
+    executablePath: findChrome(),
     args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-gpu'],
     defaultViewport: { width: 405, height: 720, deviceScaleFactor: 1 },
   });

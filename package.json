@@ -1,0 +1,18 @@
+{
+  "name": "reel-recorder",
+  "version": "1.0.0",
+  "main": "record.mjs",
+  "type": "module",
+  "scripts": {
+    "record": "node record.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@babel/core": "^7.29.7",
+    "@babel/plugin-transform-react-jsx": "^7.29.7",
+    "puppeteer": "^25.1.0"
+  }
+}
